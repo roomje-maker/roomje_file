@@ -146,7 +146,12 @@ h1 em{font-style:normal;color:var(--accent)}
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:180px;gap:12px;margin-top:44px}
 .ph{border-radius:12px;background:linear-gradient(135deg,#e4e8f3,#d2d9ec);display:flex;align-items:flex-end;padding:14px;
   font-size:13px;font-weight:600;color:#5e688a;overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover}
+.ph{position:relative}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph:has(img)::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55))}
+.ph span{position:relative;z-index:1}
+.ph:has(img) span{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph.big{grid-column:span 2;grid-row:span 2}
 .ph.wide{grid-column:span 2}
 
@@ -253,9 +258,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         </div>
       </div>
       <div class="hero-photo">
-        <!-- 프로필 사진: 아래 주석을 풀고 파일 경로를 넣으세요 -->
-        <!-- <img src="profile.jpg" alt="홍길동 강사" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"> -->
+        <!-- 프로필 사진: images/profile.jpg 파일을 올리면 자동으로 표시됩니다 (없으면 자리표시가 보입니다) -->
         프로필 사진
+        <img src="images/profile.jpg" alt="홍길동 강사 프로필 사진" onerror="this.remove()">
         <div class="tag"><b>홍길동</b>생성형 AI 교육 전문 강사 · ○○대학교 AI센터 겸임교수</div>
       </div>
     </div>
@@ -377,15 +382,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p class="eyebrow">Gallery</p>
       <h2>강의 현장</h2>
     </div>
-    <!-- 사진 넣는 법: <div class="ph big"><img src="photo1.jpg" alt="설명"></div> -->
+    <!-- 사진 넣는 법: images/gallery1.jpg ~ gallery7.jpg 파일을 올리면 순서대로 표시됩니다 -->
     <div class="gallery">
-      <div class="ph big">○○그룹 신입사원 AI 실습</div>
-      <div class="ph">대학 교수자 워크숍</div>
-      <div class="ph">공공기관 특강</div>
-      <div class="ph wide">해커톤 멘토링</div>
-      <div class="ph">소그룹 코칭</div>
-      <div class="ph">세미나 발표</div>
-      <div class="ph wide">AI 교수법 연구회</div>
+      <div class="ph big"><img src="images/gallery1.jpg" alt="○○그룹 신입사원 AI 실습" loading="lazy" onerror="this.remove()"><span>○○그룹 신입사원 AI 실습</span></div>
+      <div class="ph"><img src="images/gallery2.jpg" alt="대학 교수자 워크숍" loading="lazy" onerror="this.remove()"><span>대학 교수자 워크숍</span></div>
+      <div class="ph"><img src="images/gallery3.jpg" alt="공공기관 특강" loading="lazy" onerror="this.remove()"><span>공공기관 특강</span></div>
+      <div class="ph wide"><img src="images/gallery4.jpg" alt="해커톤 멘토링" loading="lazy" onerror="this.remove()"><span>해커톤 멘토링</span></div>
+      <div class="ph"><img src="images/gallery5.jpg" alt="소그룹 코칭" loading="lazy" onerror="this.remove()"><span>소그룹 코칭</span></div>
+      <div class="ph"><img src="images/gallery6.jpg" alt="세미나 발표" loading="lazy" onerror="this.remove()"><span>세미나 발표</span></div>
+      <div class="ph wide"><img src="images/gallery7.jpg" alt="AI 교수법 연구회" loading="lazy" onerror="this.remove()"><span>AI 교수법 연구회</span></div>
     </div>
   </div>
 </section>
